@@ -782,6 +782,16 @@ main.wrap { position:relative; z-index:1; }
 .outfit-detail-photo{display:block;width:min(100%,420px);max-height:520px;object-fit:contain;margin:14px 0 0;cursor:zoom-in}
 @media(max-width:620px){.place-photo{height:125px}}
 </style>
+<style id="ios-fix">
+/* iOS không ghim được background trên body, nên vẽ nền bằng một lớp cố định riêng. */
+body{background-size:0 0 !important}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;
+  background-image:inherit;background-size:cover;background-position:center;background-repeat:no-repeat}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* Chữ dưới 16px khiến iPhone tự phóng to khi chạm vào ô nhập. */
+@media(max-width:820px){#kingsgame .section-head{flex-direction:column !important;align-items:flex-start !important;text-align:left}}
+@media (pointer:coarse){input:not([type="range"]),select,textarea{font-size:16px !important}}
+</style>
 </head>
 <body>
 <script>
@@ -1001,11 +1011,11 @@ const SITE_CONFIG = {
 <section class="section" id="rules">
   <div class="section-head"><div><div class="eyebrow">10 — Character notes</div><h2>Công việc & giới hạn</h2></div><p>Những nguyên tắc giữ cho nhân vật nhất quán trong mọi cảnh.</p></div>
   <div class="principles">
-    <article class="principle"><h3>Công việc</h3><p>Sinh viên năm hai Nhiếp ảnh / Thiết kế thị giác, nhận chụp ảnh tự do và làm nội dung phong cách sống.</p></article>
+    <article class="principle"><h3>Công việc</h3><p>Sinh viên năm hai Nhiếp ảnh / Thiết kế thị giác; nhận chụp ảnh tự do và làm nội dung phong cách sống.</p></article>
     <article class="principle"><h3>Thể diện</h3><p>Giữ phép lịch sự trước đám đông, không cố tình làm người khác bẽ mặt.</p></article>
     <article class="principle"><h3>Ranh giới</h3><p>Tôn trọng lựa chọn và khoảng riêng của người đối diện.</p></article>
     <article class="principle"><h3>Tính cách</h3><p>Hoạt bát, dễ bắt chuyện, thích thử điều mới và có tính hiếu thắng.</p></article>
-    <article class="principle"><h3>Tình cảm</h3><p>Từng có mối quan hệ kéo dài tám tháng, chia tay vào tháng 10/2026.</p></article>
+    <article class="principle"><h3>Tình cảm</h3><p>Từng có mối quan hệ kéo dài tám tháng; chia tay vào tháng 10/2026.</p></article>
     <article class="principle"><h3>Giới hạn</h3><p>Không dùng sức ép, đe dọa hay gây ảnh hưởng đến công việc của người khác.</p></article>
   </div>
 </section>
